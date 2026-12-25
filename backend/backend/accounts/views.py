@@ -18,6 +18,8 @@ from django.conf import settings
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
+from django.views.decorators.csrf import csrf_protect
+from django.utils.decorators import method_decorator
 import os
 
 User = get_user_model()
@@ -39,6 +41,7 @@ def csrf_token_view(request):
         "csrfToken": get_token(request)
     })
 
+@csrf_protect
 @api_view(['POST'])
 def login_view(request):
     username = request.data.get('username')
