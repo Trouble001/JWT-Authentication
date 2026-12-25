@@ -6,7 +6,7 @@ import axiosInstance from "../api/axios";
 // Login User
 export const loginUser = createAsyncThunk("auth/login", async (data, thunkAPI) => {
   try {
-    const res = await axios.post("http://localhost:8000/accounts/login/", data, { withCredentials: true });
+    const res = await axiosInstance.post("accounts/login/", data, { withCredentials: true });
     thunkAPI.dispatch(fetchUser());
     return res.data.message || "Login Successful!";
   } catch (err) {
@@ -27,7 +27,7 @@ export const loginUser = createAsyncThunk("auth/login", async (data, thunkAPI) =
 // Register User
 export const registerUser = createAsyncThunk("auth/register", async (data, thunkAPI) => {
   try {
-    const res = await axios.post("http://localhost:8000/accounts/register/", data);
+    const res = await axiosInstance.post("accounts/register/", data);
     return res.data.message || "Registration Successfully!";
   } catch (err) {
     if (!err.response) {
@@ -166,7 +166,7 @@ export const deleteUser = createAsyncThunk('auth/deleteUser', async (id, thunkAP
 // Logout User
 export const logoutUser = createAsyncThunk("auth/logout", async (_, thunkAPI) => {
   try {
-    const res = await axios.post("http://localhost:8000/accounts/logout/", {}, { withCredentials: true });
+    const res = await axiosInstance.post("accounts/logout/", {}, { withCredentials: true });
     return res.data.message || "Logged out";
   } catch (err) {
     if (!err.response) {
@@ -180,7 +180,7 @@ export const logoutUser = createAsyncThunk("auth/logout", async (_, thunkAPI) =>
 // Forgot Password
 export const forgotPassword = createAsyncThunk("auth/forgot", async (email, thunkAPI) => {
   try {
-    const res = await axios.post("http://localhost:8000/accounts/forgot-password/", {email});
+    const res = await axiosInstance.post("accounts/forgot-password/", {email});
     return res.data.message || "Reset link sent to your email!";
   } catch (err) {
     if (!err.response) {
@@ -193,7 +193,7 @@ export const forgotPassword = createAsyncThunk("auth/forgot", async (email, thun
 // Reset Password
 export const resetPassword = createAsyncThunk("auth/reset", async ({uid, token, password}, thunkAPI) => {
   try {
-    const res = await axios.post("http://localhost:8000/accounts/reset-password/", {uid, token, password});
+    const res = await axiosInstance.post("accounts/reset-password/", {uid, token, password});
     return res.data.message || "Password reset successful!";
   } catch (err) {
     if (!err.response) {
