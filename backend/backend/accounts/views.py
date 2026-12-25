@@ -50,15 +50,24 @@ def login_view(request):
                         httponly=True, secure=True, max_age=604800)
     return response
 
-
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def logout_view(request):
     response = Response({'message': 'Logged out'})
-    response.delete_cookie('access')
-    response.delete_cookie('refresh')
-    return response
 
+    response.delete_cookie(
+        'access',
+        samesite='None',
+        secure=True,
+    )
+
+    response.delete_cookie(
+        'refresh',
+        samesite='None',
+        secure=True,
+    )
+
+    return response
 
 @api_view(['POST'])
 def refresh_token_view(request):
