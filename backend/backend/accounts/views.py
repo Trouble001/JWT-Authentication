@@ -79,7 +79,7 @@ def refresh_token_view(request):
             key='access',
             value=access_token,
             httponly=True,
-            samesite='Lax',
+            samesite='None',
             secure=True,
             max_age=900,
         )
