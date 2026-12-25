@@ -15,6 +15,7 @@ from .utils import account_token
 from django.core.mail import EmailMultiAlternatives
 from django.utils.html import format_html
 from django.conf import settings
+import os
 
 User = get_user_model()
 
