@@ -15,6 +15,8 @@ from .utils import account_token
 from django.core.mail import EmailMultiAlternatives
 from django.utils.html import format_html
 from django.conf import settings
+from django.views.decorators.csrf import ensure_csrf_cookie
+from django.http import JsonResponse
 import os
 
 User = get_user_model()
@@ -30,6 +32,9 @@ def register(request):
         return Response({'message': 'User registered'}, status=201)
     return Response(serializer.errors, status=400)
 
+@ensure_csrf_cookie
+def csrf_token_view(request):
+    return JsonResponse({"message": "CSRF cookie set"})
 
 @api_view(['POST'])
 def login_view(request):
