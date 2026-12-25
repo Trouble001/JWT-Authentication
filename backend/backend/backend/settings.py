@@ -112,18 +112,25 @@ SIMPLE_JWT = {
     'AUTH_COOKIE_SECURE': False,
 }
 
-# ✅ CORS SETTINGS
+# CORS SETTINGS
+FRONTEND_URL = os.environ.get(
+    "FRONTEND_URL",
+    "http://localhost:5173"
+).rstrip("/")
+
 CORS_ALLOW_ALL_ORIGINS = False
+
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:5173',
-    'https://jwt-authentication-icfeehzg2-trouble001s-projects.vercel.app',
+    FRONTEND_URL,
+    "http://localhost:5173",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
 
+# CSRF SETTINGS
 CSRF_TRUSTED_ORIGINS = [
-    'http://localhost:5173',
-    'https://jwt-authentication-icfeehzg2-trouble001s-projects.vercel.app',
+    FRONTEND_URL,
+    "http://localhost:5173",
 ]
 
 # Security
