@@ -154,3 +154,6 @@ DEFAULT_FROM_EMAIL = 'noreply@example.com'
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Render HTTPS configuration
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
