@@ -16,10 +16,13 @@ axiosInstance.interceptors.request.use(async (config) => {
   const unsafeMethods = ["post", "put", "patch", "delete"];
 
   if (unsafeMethods.includes(method)) {
-    if (!csrfToken) {
-      const response = await axiosInstance.get("/accounts/csrf/");
-      csrfToken = response.data.csrfToken;
-    }
+    if (!csrfToken && !config.url?.includes("/accounts/csrf/")) {
+      const response = await axios.get(
+      `${axiosInstance.defaults.baseURL}/accounts/csrf/`,
+      { withCredentials: true }
+    );
+    csrfToken = response.data.csrfToken;
+}
 
     config.headers["X-CSRFToken"] = csrfToken;
   }
