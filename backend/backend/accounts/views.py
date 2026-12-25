@@ -14,6 +14,7 @@ from django.utils.encoding import force_bytes, force_str
 from .utils import account_token
 from django.core.mail import EmailMultiAlternatives
 from django.utils.html import format_html
+from django.conf import settings
 
 User = get_user_model()
 
@@ -145,7 +146,13 @@ def forgot_password(request):
     if user:
         token = account_token.make_token(user)
         uid = urlsafe_base64_encode(force_bytes(user.pk))
-        link = f"http://localhost:5173/reset-password/{uid}/{token}/"
+
+        frontend_url = os.environ.get(
+            "FRONTEND_URL",
+            "http://localhost:5173"
+        ).rstrip("/")
+
+        link = f"{frontend_url}/reset-password/{uid}/{token}/"
 
         html_content = format_html(
             '<p>Click the button below to reset your password:</p>'
