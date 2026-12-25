@@ -1,4 +1,6 @@
+
 import axios from "axios";
+
 const axiosInstance = axios.create({
   baseURL:
     import.meta.env.VITE_API_BASE_URL ||
@@ -6,50 +8,23 @@ const axiosInstance = axios.create({
   withCredentials: true,
 });
 
-// let isRefreshing = false;
-// let failedQueue = [];
+let csrfToken = null;
 
-// const processQueue = (error, token = null) => {
-//   failedQueue.forEach(prom => {
-//     if (error) {
-//       prom.reject(error);
-//     } else {
-//       prom.resolve(token);
-//     }
-//   });
+axiosInstance.interceptors.request.use(async (config) => {
+  const method = config.method?.toLowerCase();
 
-//   failedQueue = [];
-// };
+  const unsafeMethods = ["post", "put", "patch", "delete"];
 
-// axiosInstance.interceptors.response.use(
-//   (response) => response,
-//   async (error) => {
-//     const originalRequest = error.config;
+  if (unsafeMethods.includes(method)) {
+    if (!csrfToken) {
+      const response = await axiosInstance.get("/accounts/csrf/");
+      csrfToken = response.data.csrfToken;
+    }
 
-//     if (error.response?.status === 401 && !originalRequest._retry) {
-//       if (isRefreshing) {
-//         return new Promise(function (resolve, reject) {
-//           failedQueue.push({ resolve, reject });
-//         })
-//         .then(() => axiosInstance(originalRequest))
-//         .catch(err => Promise.reject(err));
-//       }
-//       originalRequest._retry = true;
-//       isRefreshing = true;
+    config.headers["X-CSRFToken"] = csrfToken;
+  }
 
-//       try {
-//         await axiosInstance.post("/accounts/refresh/");
-//         processQueue(null);
-//         return axiosInstance(originalRequest);
-//       } catch (err) {
-//         processQueue(err, null);
-//         return Promise.reject(err);
-//       } finally {
-//         isRefreshing = false;
-//       }
-//     }
-//     return Promise.reject(error);
-//   }
-// );
+  return config;
+});
 
 export default axiosInstance;
