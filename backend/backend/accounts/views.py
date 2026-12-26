@@ -88,13 +88,11 @@ def logout_view(request):
     response.delete_cookie(
         'access',
         samesite='None',
-        secure=True,
     )
 
     response.delete_cookie(
         'refresh',
         samesite='None',
-        secure=True,
     )
 
     return response
